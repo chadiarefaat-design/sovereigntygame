@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الركن الرابع للدولة: مفهوم السيادة | تجربة تفاعلية</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #b45309;
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border: 1px solid #334155;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        header h1 {
+            font-size: 24px;
+            color: #fbbf24;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* Navigation Tabs */
+        .tabs {
+            display: block;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .tab-btn {
+            display: inline-block;
+            background-color: var(--card-bg);
+            color: var(--text-light);
+            padding: 12px 20px;
+            margin: 5px;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background-color: var(--primary);
+            border-color: #60a5fa;
+            box-shadow: 0 0 10px rgba(96, 165, 250, 0.5);
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #334155;
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #fbbf24;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #334155;
+            padding-bottom: 10px;
+            font-size: 20px;
+        }
+
+        /* Definition Card */
+        .definition-box {
+            background: linear-gradient(90deg, #1e3a8a 0%, #1e293b 100%);
+            padding: 20px;
+            border-left: 5px solid #fbbf24;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-size: 16px;
+        }
+
+        /* Interactive Sorting Game */
+        .game-instruction {
+            background-color: #334155;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .game-container {
+            display: block;
+            margin-top: 20px;
+        }
+
+        .item-card {
+            background-color: #0f172a;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .choice-buttons {
+            display: block;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .choice-btn {
+            display: inline-block;
+            width: 45%;
+            padding: 10px;
+            margin: 2%;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            color: white;
+            transition: opacity 0.2s;
+        }
+
+        .choice-btn.internal { background-color: #0284c7; }
+        .choice-btn.external { background-color: #b45309; }
+        .choice-btn:hover { opacity: 0.9; }
+
+        .score-board {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+            color: #fbbf24;
+        }
+
+        /* History Timeline Layout */
+        .history-grid {
+            display: block;
+        }
+
+        .history-card {
+            background-color: #0f172a;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-right: 4px solid var(--primary);
+        }
+
+        .history-card h3 {
+            color: #f59e0b;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        /* Quote Callout */
+        .quote-box {
+            background-color: #0f172a;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px dashed #fbbf24;
+            text-align: center;
+            margin-top: 20px;
+            position: relative;
+        }
+
+        .quote-text {
+            font-style: italic;
+            font-size: 18px;
+            color: #e2e8f0;
+            margin-bottom: 15px;
+        }
+
+        .quote-author {
+            color: #fbbf24;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .analysis-box {
+            background-color: #1e293b;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            text-align: right;
+            font-size: 14px;
+            border-top: 3px solid var(--success);
+        }
+
+        /* Utility Footer */
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>الركن الرابع للدولة: مفهوم السيادة</h1>
+        <p>برنامج تفاعلي مخصص لتبسيط المحتوى الدستوري والتاريخي لطالبات البكالوريا</p>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('concept')">💡 مفهوم السيادة</button>
+        <button class="tab-btn" onclick="switchTab('sorting-game')">🎮 لعبة تصنيف الصلاحيات</button>
+        <button class="tab-btn" onclick="switchTab('history')">📜 الكفاح التاريخي</button>
+        <button class="tab-btn" onclick="switchTab('quote')">🗣️ كلمات للتاريخ</button>
+    </div>
+
+    <!-- Section 1: Concept -->
+    <div id="concept" class="content-section active">
+        <h2>ما هي السيادة الإقليمية للدولة؟</h2>
+        <div class="definition-box">
+            <strong>تعريف السيادة:</strong> تعني استقلال الدولة التام في اتخاذ قراراتها وصياغة تشريعاتها فيما يتعلق بشؤونها الداخلية والخارجية، من دون الخضوع أو التبعية لأي سلطة أو إملاءات خارجية.
+        </div>
+        <p style="margin-bottom: 15px;">تنقسم السيادة إلى جناحين رئيسيين لا يمكن الاستغناء عن أحدهما لضمان استقرار كيان الوطن:</p>
+        <div class="history-grid">
+            <div class="history-card" style="border-right-color: #0284c7;">
+                <h3>🔒 السيادة الداخلية</h3>
+                <p>حرية الدولة المطلقة داخل حدودها في سن القوانين المنظمة، وحفظ الأمن العام، وإدارة شؤون مواطنيها بعدالة ودون تدخل خارجي.</p>
+            </div>
+            <div class="history-card" style="border-right-color: #b45309;">
+                <h3>🌍 السيادة الخارجية</h3>
+                <p>حرية واستقلال الدولة في بناء علاقاتها الدولية، وإبرام المعاهدات والاتفاقيات، وإقامة التمثيل الدبلوماسي، وحماية مصالحها القومية أمام الأمم والمنظمات الدولية.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 2: Interactive Sorting Game -->
+    <div id="sorting-game" class="content-section">
+        <h2>محاكي اتخاذ القرار: تصنيف مظاهر السيادة</h2>
+        <div class="game-instruction">
+            💡 <strong>طريقة اللعب:</strong> ستظهر أمامكِ صلاحيات مأخوذة من الدستور، اختاري بسرعة إذا كانت تُمثّل <strong>سيادة داخلية</strong> أم <strong>سيادة خارجية</strong> لاختبار سرعة بديهتكِ للامتحان!
+        </div>
+
+        <div class="game-container">
+            <div id="item-card" class="item-card">جاري تحميل الصلاحية...</div>
+            <div class="choice-buttons">
+                <button class="choice-btn internal" onclick="checkAnswer('internal')">🔒 سيادة داخلية</button>
+                <button class="choice-btn external" onclick="checkAnswer('external')">🌍 سيادة خارجية</button>
+            </div>
+            <div id="feedback" style="text-align: center; margin-top: 15px; font-weight: bold; font-size: 16px;"></div>
+            <div class="score-board">
+                النتيجة: <span id="score">0</span> / <span id="total">0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 3: History -->
+    <div id="history" class="content-section">
+        <h2>أفكر وأحلل: سعي مصر التاريخي لاستقلال كلمتها</h2>
+        <p style="margin-bottom: 20px;" var(--text-muted)>لم تكن السيادة يوماً هبة، بل كانت نتاج كفاح مرير سطره التاريخ المصري القديم والحديث:</p>
+        
+        <div class="history-grid">
+            <div class="history-card">
+                <h3>🏹 التاريخ القديم (طرد الهكسوس)</h3>
+                <p>حينما تعرضت الجبهة الداخلية لتهديد مباشر من الغزاة (الهكسوس)، قادت الأسرة السابعة عشرة حرب تحرير شاملة لاستعادة السيادة الوطنية والقرار المستقل وتأمين الحدود الحيوية للدولة.</p>
+            </div>
+            <div class="history-card">
+                <h3>🇬🇧 التاريخ الحديث (إنهاء الاحتلال الإنجليزي)</h3>
+                <p>عانت مصر طويلاً من التدخل والاحتلال البريطاني الذي سلب الإرادة السياسية، واستمر النضال الشعبي والسياسي والعسكري لعدة عقود حتى تكلل بإنهاء الوجود العسكري الأجنبي واستعادة السيادة الكاملة على كافة الأراضي والمقدرات المصرية.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 4: Quote -->
+    <div id="quote" class="content-section">
+        <h2>تحليل الخطاب السياسي والوعي القومي</h2>
+        <p style="margin-bottom: 15px;">من كتاب الدستور والوعي القومي، نقرأ مقتبساً يعزز الروابط بين السيادة والأمن القومي الممتد:</p>
+        
+        <div class="quote-box">
+            <div class="quote-text">
+                "إن مصر ستظل منيعة بجبهتها الداخلية المتماسكة، عصية على المؤامرات والفتن، مبصرة بكل ما يُحاك حولها."
+            </div>
+            <div class="quote-author">
+                — الرئيس عبد الفتاح السيسي (بمناسبة الذكرى 73 لثورة 23 يوليو)
+            </div>
+        </div>
+
+        <div class="analysis-box">
+            <strong>📝 التحليل الدستوري لطلبة البكالوريا:</strong><br>
+            يربط هذا الخطاب مباشرة بين <strong>تماسك الجبهة الداخلية</strong> وبين <strong>حفظ السيادة الخارجية للدولة</strong>. فالشعوب الواعية والملتزمة بالقوانين والمؤسسات الوطنية تفوت الفرصة على أي مؤامرات خارجية تهدف إلى إضعاف هيبة الدولة أو التدخل في قرارها السيادي المستقل.
+        </div>
+    </div>
+
+    <footer>
+        المادة العلمية مقتبسة من وحدة بناء الدولة المصرية - وزارة التربية والتعليم © 2026
+    </footer>
+</div>
+
+<script>
+    // Tab System Logic
+    function switchTab(tabId) {
+        const sections = document.querySelectorAll('.content-section');
+        const buttons = document.querySelectorAll('.tab-btn');
+        
+        sections.forEach(sec => sec.classList.remove('active'));
+        buttons.forEach(btn => btn.classList.remove('active'));
+        
+        document.getElementById(tabId).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    // Game Database
+    const gameItems = [
+        { text: "حرية الدولة في سن القوانين والتشريعات المحلية", type: "internal" },
+        { text: "إبرام المعاهدات والاتفاقيات الدولية", type: "external" },
+        { text: "حفظ الأمن العام الداخلي وفرض سيادة القانون وبسط النظام", type: "internal" },
+        { text: "إقامة العلاقات الدبلوماسية وتبادل السفراء مع الدول", type: "external" },
+        { text: "إدارة شؤون المواطنين وتوفير الخدمات العامة الأساسية", type: "internal" },
+        { text: "التمثيل الرسمي للدولة أمام منظمة الأمم المتحدة", type: "external" },
+        { text: "حماية المصالح الاستراتيجية العليا للوطن في المحافل الدولية", type: "external" }
+    ];
+
+    let currentItemIndex = 0;
+    let score = 0;
+    let totalQuestions = 0;
+
+    function loadNextItem() {
+        if (currentItemIndex >= gameItems.length) {
+            // Reset loop for endless practice
+            currentItemIndex = 0;
+        }
+        document.getElementById('item-card').innerText = gameItems[currentItemIndex].text;
+        document.getElementById('feedback').innerText = "";
+    }
+
+    function checkAnswer(userChoice) {
+        totalQuestions++;
+        const correctAnswer = gameItems[currentItemIndex].type;
+        const feedbackEl = document.getElementById('feedback');
+        
+        if (userChoice === correctAnswer) {
+            score++;
+            feedbackEl.innerText = "⭐ إجابة رائعة وصحيحة ومطابقة للدستور!";
+            feedbackEl.style.color = "var(--success)";
+        } else {
+            feedbackEl.innerText = "❌ الإجابة تحتاج مراجعة! فكري في نطاق الصلاحية (داخلي أم خارجي).";
+            feedbackEl.style.color = "var(--danger)";
+        }
+
+        document.getElementById('score').innerText = score;
+        document.getElementById('total').innerText = totalQuestions;
+
+        // Auto transition after 1.5 seconds
+        currentItemIndex++;
+        setTimeout(loadNextItem, 1500);
+    }
+
+    // Initial game load
+    loadNextItem();
+</script>
+
+</body>
+</html>
